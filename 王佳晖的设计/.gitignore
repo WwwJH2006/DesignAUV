@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+~$*
+/src/*/复核记录.txt
+/src/power/power_sweep.tsv
+/src/install/安装与配平复核.tsv
+/src/D*.png
+/src/D*.pdf
