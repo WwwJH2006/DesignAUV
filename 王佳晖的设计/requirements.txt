@@ -1,0 +1,3 @@
+# 仅重绘图片时需要这两个库。数值复算使用 Python 标准库。
+numpy
+matplotlib

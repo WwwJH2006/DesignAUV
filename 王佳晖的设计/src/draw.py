@@ -1,0 +1,215 @@
+# -*- coding: utf-8 -*-
+"""集中电池方案总布置及典型横剖面。依赖 auv.py、numpy、matplotlib。"""
+from pathlib import Path
+from math import pi,sqrt,hypot,radians,sin,cos
+import numpy as np
+import matplotlib as mpl
+mpl.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle,Polygon,Circle
+from matplotlib.font_manager import fontManager
+from matplotlib import patheffects
+import auv
+d=Path(__file__).resolve().parent
+for f in ['msyh.ttc','msyhbd.ttc','simhei.ttf']:
+ font=Path('C:/Windows/Fonts/')/f
+ if font.is_file():fontManager.addfont(str(font))
+mpl.rcParams.update({'font.family':['Microsoft YaHei','DejaVu Sans'],'font.size':12,'axes.unicode_minus':False,'lines.solid_capstyle':'round','pdf.fonttype':42})
+navy='#193855';blue='#22699C';teal='#087F7B';gold='#B95716';grey='#526A7C';lt='#DDE8EF';lead='#594A6A'
+metal='#5C7186';foam='#E3F1EF'; ctrl='#A6D5ED'; power='#97DBCE'; instrument='#FAD8A9';dry='#D7E3F3';cable='#85612F';plum='#DECFE9'
+halo=[patheffects.withStroke(linewidth=2.3,foreground='white')]
+w=auv.FINAL
+def save(f,name):
+ f.savefig(d/(name+'.png'),dpi=350,bbox_inches='tight',pad_inches=.045,facecolor='white')
+ f.savefig(d/(name+'.pdf'),bbox_inches='tight',pad_inches=.045,facecolor='white')
+ plt.close(f)
+def txt(a,x,y,s,co=navy,fs=12.6,**kw):
+ a.text(x,y,s,ha='center',va='center',color=co,fontsize=fs,zorder=12,**kw)
+def box(a,x,y,w,h,col,edge=navy,lw=.9,**kw):a.add_patch(Rectangle((x,y),w,h,facecolor=col,edgecolor=edge,lw=lw,**kw))
+def disk(a,x,y,r,co,ec=navy,lw=.8):a.add_patch(Circle((x,y),r,facecolor=co,edgecolor=ec,lw=lw))
+def line(a,x,y,c=navy,lw=.9,**kw):a.plot(x,y,lw=lw,color=c,**kw)
+def axis(a):
+ a.set_aspect('equal');a.axis('off')
+def dim(a,x1,x2,h,s,offset=-42,co=grey):
+ line(a,[x1,x2],[h,h],co)
+ for x in [x1,x2]:
+  line(a,[x-10,x+10],[h-12,h+12],co)
+ txt(a,(x1+x2)/2,h+offset,s,co,12.2,path_effects=halo)
+def label(a,x,y,tx,ty,s,co=navy):
+ yend=ty+(-26 if ty>y else 26)
+ line(a,[x,tx,tx],[y,.50*(ty+y),yend],co,.84,zorder=10)
+ a.scatter([x],[y],s=9,c=co,zorder=10)
+ txt(a,tx,ty,s,co,12.3,path_effects=halo)
+def propeller(a):
+ box(a,2165,-23,57,46,navy)
+ a.add_patch(Polygon([(2200,-26),(2260,-46),(2410,-46),(2518,-35),(2560.9,-14),(2560.9,14),(2518,35),(2410,46),(2260,46),(2200,26)],color=navy))
+ for h in (-117.5,100):box(a,2425,h,89.9,17.5,blue)
+ line(a,[2435,2475,2435],[-105,0,105],grey,2);line(a,[2478,2510],[95,-95],grey,4)
+def hull(a,plan=False):
+ axis(a)
+ a.set_xlim(-65,2626);a.set_ylim(385,-385)
+ sn=np.linspace(0,260,260)
+ xs=np.r_[sn,1505+np.arange(10)*660/auv.KEND,2165]
+ rr=np.r_[250*np.sqrt(1-((sn-260)/260)**2),np.array(auv.radii[:10])*250/130,47]
+ a.fill_between(xs,-rr,rr,facecolor=foam,edgecolor=navy,linewidth=1.4)
+ for i in (260,1505):
+  line(a,[i,i],[-250,250],grey,.75,ls='--')
+ for r,co in [(250,metal),(238,'white')]:
+  u=np.linspace(-r,0,181)
+  hx=np.r_[640+u,1470-u[::-1]]
+  hr=np.r_[np.sqrt(r*r-u*u),np.sqrt(r*r-u[::-1]**2)]
+  a.fill_between(hx,-hr,hr,color=co,lw=.4)
+ for sign in (-1,1):
+  box(a,640,min(sign*232,sign*250),830,18,metal,metal,.3)
+  for x in np.linspace(661,1449,7):
+   box(a,x-21,min(sign*214,sign*232),42,18,metal,metal,.3)
+  box(a,620,min(sign*214,sign*238),20,24,metal,metal,.3)
+  box(a,1470,min(sign*214,sign*238),20,24,metal,metal,.3)
+  axis_s=1915 if plan else 1945
+  box(a,axis_s-9,min(sign*153,sign*184),18,31,grey,grey)
+  box(a,1880,min(sign*184,sign*334),100,150,'#BDD4E4',navy)
+  line(a,[axis_s,axis_s],[184*sign,334*sign],grey,.7,ls='--')
+ for x,sg,cy in [(1720,-1,0)]:
+  box(a,min(x,x+sg*24),cy-28,24,56,metal,metal)
+  box(a,min(x,x+sg*24),cy-9,24,18,instrument,navy)
+ for sign in [-1,1]:
+  yy=80*sign if plan else 0
+  box(a,391,yy-8,30,16,instrument,navy,.7)
+  yy=72*sign if plan else -128
+  line(a,[1376,1745],[yy,yy],lead,1.25)
+  if plan:line(a,[1745,1745,1915 if sign==1 else 1945],[yy,yy if sign==1 else 0,yy if sign==1 else 0],lead,1.25)
+  else:line(a,[1745,1745,1915 if sign==1 else 1945],[yy,0 if sign==1 else yy,0 if sign==1 else yy],lead,1.25)
+ for x,L,b,y in [(200,110,105,57.5),(1795,100,90,50)]:
+  ma=w['vl']*11.34*(w['xl']-200)/1595
+  m=ma if x==1795 else w['vl']*11.34-ma
+  h=m*1e6/2/11.34/L/b
+  if plan:
+   for sn in (-1,1):box(a,x-L/2,y*sn-b/2,L,b,lead,lead)
+  else:box(a,x-L/2,135-h/2,L,h,lead,lead)
+ for idx,xx in enumerate(w['centers']):
+  col,edge=(ctrl,blue) if idx<4 else (power,teal)
+  z=(0 if plan else 8)
+  box(a,xx-37,z-200,74,400,col,edge,.8)
+  if plan:
+   txt(a,xx,-94,'C'+str(idx+1) if idx<4 else 'P'+str(idx-3),edge,11.8,weight='bold')
+  else:
+   for v in (-180,180):
+    line(a,[xx-32,xx+32],[z+v,z+v],edge,.8)
+ box(a,441,-72.5 if plan else -63.5,150,145 if plan else 147,dry)
+ txt(a,516,0 if plan else 10,'INS',navy,11.8)
+ box(a,1226,-100 if plan else -68,400,200,dry)
+ txt(a,1426,0 if plan else 32,'主控',navy,12.9,path_effects=[patheffects.withStroke(linewidth=4.0,foreground=dry)])
+ if plan:
+  for sn in (-1,1):
+   box(a,497,104*sn-25,86,50,plum,lead)
+   box(a,1266,sn*72-32,110,64,'none',lead,.9,linestyle='--')
+
+   box(a,805,min(sn*216.85,sn*265.30),500,48.45,instrument,gold)
+  disk(a,332,0,56,instrument,gold)
+  line(a,[603,1216],[0,0],cable,2.1)
+  line(a,[1720,1750,1895,1965,2125,2165],[0,0,-50,-50,0,0],cable,1.3,ls='--')
+ else:
+  box(a,1266,-154,110,64,plum,lead)
+  for sn in [-1,1]:box(a,495,114*sn-18,90,36,plum,lead)
+  box(a,277,-187,110,134,instrument,gold)
+  box(a,276,70,112,170,instrument,gold)
+  box(a,276,240,112,8,blue,blue)
+  box(a,805,84.82,500,55.2,'none',gold,1.1,linestyle='--')
+  line(a,[1720,1750,1895,1965,2125,2165],[0,0,50,50,0,0],cable,1.3,ls='--')
+ line(a,[0,2561],[0,0],grey,.6,zorder=4,ls=(0,(10,4,2,4)),alpha=.52)
+ propeller(a)
+def overall():
+ f=plt.figure(figsize=(12.5,7.72))
+ a=f.add_axes([0,.52,1,.465]);hull(a)
+ txt(a,75,-312,'纵剖',navy,14,weight='bold')
+ for v in [(332,-124,279,-312,'声呐电子舱',gold),(755,-140,800,-312,'控制电池 ×4',blue),(1065,-140,1080,-312,'动力电池 ×4',teal),(1321,-120,1320,-312,'舵机 ×2',lead),(540,-114,525,-312,'BMS ×2',lead),(1930,-290,2160,-312,'十字舵',navy),(2380,-43,2410,-214,'TZ1060',navy),(200,135,105,322,'艏铅块',lead),(332,225,368,322,'DVL 朝下',gold),(666,240,675,322,'环肋筒壳',navy),(1010,133,1055,322,'外贴换能器 ×2',gold),(1570,208,1480,322,'半球封头',navy),(1795,135,1760,322,'艉铅块',lead),(2000,79,2160,300,'LD 2000 浮力材',teal)]:
+  label(a,*v)
+ label(a,1550,-128,1610,-312,'双舵轴',lead)
+ txt(a,2390,180,'Φ235 × 395.9',grey,11.8)
+ a=f.add_axes([0,.015,1,.465]);hull(a,True)
+ txt(a,75,-312,'俯视',navy,14,weight='bold')
+ for v in [(332,0,289,-312,'舱外仪器',gold),(859,-244,952,-312,'侧扫声呐换能器',gold),(540,-105,545,-312,'稳压器 ×2',lead),(1550,-72,1380,-312,'传动轴',lead),(1895,-50,1705,-312,'推进电缆',cable)]:
+  label(a,*v)
+ dim(a,390,1720,308,'单耐压舱  1 330',44)
+ dim(a,604,1216,107,'电池段  612',48,navy)
+ txt(a,2220,-282,'+Y',navy,12)
+ for ex,ey in [(2100,-145),(2220,-230)]:
+  a.annotate('',xy=(ex,ey),xytext=(2220,-145),arrowprops=dict(arrowstyle='->',color=navy,lw=1.15))
+ txt(a,2080,-198,'+X',navy,12)
+ txt(a,2300,232,'全长  2 560.9 mm',navy,13.4,weight='bold')
+ txt(a,2300,320,'主艇体直径  500 mm',grey,12.3)
+ ax=f.add_axes([0,.436,1,.113]);axis(ax);ax.set_xlim(-65,2626);ax.set_ylim(91,-91)
+ for u,v,ss in [(0,260,'艏 260'),(260,1505,'平行中体 1 245'),(1505,2165,'艉 660'),(2165,2560.9,'推进器 395.9')]:dim(ax,u,v,26,ss,-50)
+ save(f,'Dga')
+
+def cross(a,title,caption,width=333):
+ axis(a);a.set_xlim(-width,width);a.set_ylim(width*.955,-width*1.03)
+ txt(a,0,-width*.911,title,navy,14,weight='bold')
+ txt(a,0,width*.873,caption,grey,12.4)
+def inner(a,r=250):
+ disk(a,0,0,r,metal)
+ disk(a,0,0,232,'#8599AB',navy,.5)
+ disk(a,0,0,214,'white',navy,.6)
+def sections():
+ f=plt.figure(figsize=(12.5,7.8))
+ def panel(i,title,caption,width=333):
+  a=f.add_axes([.333*(i%3),.5-.5*(i//3),.333,.5])
+  cross(a,title,caption,width)
+  return a
+ a=panel(0,'A   舱外仪器    s = 332','上下分置，DVL 端面朝下')
+ disk(a,0,0,250,foam)
+ t=np.linspace(-56,56,110)
+ a.fill_between(t,240,np.sqrt(250**2-t**2),color=blue)
+ box(a,-55,-187,110,134,instrument,gold);box(a,-56,70,112,170,instrument,gold)
+ txt(a,0,-120,'声呐\n电子舱',navy,11.5)
+ txt(a,0,155,'DVL',navy,13,weight='bold')
+ line(a,[-250,250],[0,0],grey,.7,ls='-.')
+ for ex,ey in [(160,0),(0,54)]:
+  a.annotate('',xy=(ex,ey),xytext=(0,0),arrowprops=dict(arrowstyle='->',color=navy,lw=1.1))
+ txt(a,197,-26,'+Y',navy,12);txt(a,-42,36,'+Z',navy,12)
+ for i,n,s,cap in [(1,320,661,'盘心下移 8 mm，中心孔 Φ36'),(2,324,1055,'两侧换能器下倾 25°')]:
+  a=panel(i,('B   控制盘' if i==1 else 'C   动力盘')+'    s = '+str(s),cap)
+  inner(a)
+  disk(a,0,8,200,'#F3F7FB',navy,.75)
+  for y,z in auv.tray(n):disk(a,y,z+8,9.15,blue if i==1 else teal,'white',.16)
+  disk(a,0,8,18,'white',cable,1)
+  if i==2:
+   ang=radians(25)
+   for sign in [-1,1]:
+    a.add_patch(Polygon([(sign*(r*cos(ang)-y*sin(ang)),r*sin(ang)+y*cos(ang)) for r,y in [(250,-23),(282,-23),(282,23),(250,23)]],facecolor=instrument,edgecolor=gold,lw=1.05))
+    line(a,[sign*210*cos(ang),sign*306*cos(ang)],[210*sin(ang),306*sin(ang)],gold,.94,ls='--')
+ a=panel(3,'D   驱动区    s = 1 321','主控上方为两台干舱舵机')
+ inner(a)
+ box(a,-100,-68,200,200,dry)
+ txt(a,0,32,'主控',navy,14,weight='bold')
+ for sign in (-1,1):
+
+  box(a,sign*72-32,-154,64,64,plum,lead)
+
+  txt(a,sign*72,-122,'舵机',lead,10.6)
+ a=panel(4,'E   前封头    s = 540','两侧稳压器距惯导各 6.5 mm')
+ disk(a,0,0,250,foam)
+ disk(a,0,0,sqrt(250**2-100**2),metal)
+ disk(a,0,0,sqrt(238**2-100**2),'white')
+ box(a,-72.5,-63.5,145,147,dry)
+ txt(a,0,10,'INS',navy,14,weight='bold')
+ for sign in (-1,1):
+  box(a,-70,sign*114-18,140,36,plum,lead)
+  txt(a,0,sign*114,'BMS',lead,10.5)
+  box(a,sign*104-25,-80,50,160,plum,lead)
+  txt(a,sign*104,0,'稳压',lead,10.5,rotation=90)
+ a=panel(5,'F   十字舵    s = 1 930','正舵投影，舵轴错开 30 mm',445)
+ r=auv.radius(1930)
+ disk(a,0,0,r,foam)
+ for sign in (-1,1):
+  box(a,-9,min(r*sign,184*sign),18,184-r,metal,metal)
+  box(a,min(r*sign,184*sign),-9,184-r,18,metal,metal)
+  box(a,-4,min(184*sign,334*sign),8,150,blue,navy)
+  box(a,min(184*sign,334*sign),-4,150,8,blue,navy)
+ line(a,[-r,r],[0,0],metal,.75,ls='--')
+ line(a,[0,0],[-r,r],metal,.75,ls='--')
+ txt(a,0,0,'Φ322.7',navy,12.8,path_effects=[patheffects.withStroke(linewidth=5,foreground=foam)])
+ save(f,'Dcells')
+if __name__=='__main__':
+ overall()
+ sections()
