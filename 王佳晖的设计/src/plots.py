@@ -3,7 +3,9 @@ from pathlib import Path
 d=Path(__file__).resolve().parent
 sys.path.insert(0,str(d/'lib'))
 from auv import *
-import matplotlib as mpl, matplotlib.pyplot as plt,numpy as np
+import matplotlib as mpl
+mpl.use("Agg")
+import matplotlib.pyplot as plt,numpy as np
 from matplotlib.patches import Rectangle,Polygon,Circle,FancyArrowPatch
 from matplotlib.font_manager import fontManager,FontProperties
 for f in ['msyh.ttc','msyhbd.ttc','simhei.ttf']:
@@ -46,7 +48,7 @@ f,a=graph(4.08,150,1,.5,30,'直航阻力  /  N')
 vx=np.linspace(1,4,250)
 a.plot(vx,[drag(i)[4] for i in vx],c=blue,ls='--',lw=2,label='裸艇换算')
 a.plot(vx,[drag(i)[5] for i in vx],c=teal,lw=2.5,label='设计阻力（K = 1.35）')
-for x,ds in [(2.29,(-12,17)),(4,(-62,11))]:
+for x,ds in [(2.15,(-12,17)),(4,(-62,11))]:
     y=drag(x)[5]
     a.plot([x,x],[0,y],color=grey,lw=.8,ls=':')
     a.scatter(x,y,s=32,color=gold,zorder=3)
@@ -61,7 +63,7 @@ a.plot(vx,vals[:,3]*1.852*vx,c=gold,ls='--',lw=1.7,label='控制电池')
 a.plot(vx,vals[:,4],c=teal,lw=3.0,label='整艇航程')
 a.axhline(200,color=grey,lw=1.1,ls=':')
 a.text(2.99,206,'任务 200 km',ha='right',color=grey,fontsize=10)
-for x,ds,ha in [(2.29,(-26,-66),'center'),(2.332,(55,27),'left')]:
+for x,ds,ha in [(2.15,(-11,-66),'center'),(2.189,(51,26),'left')]:
     y=energy(x)[4]
     a.scatter(x,y,s=34,color=navy,zorder=3)
     a.annotate(f'{x:g} kn   {y:.2f} km',(x,y),xytext=ds,ha=ha,color=navy,textcoords='offset points',arrowprops=dict(arrowstyle='-',color=grey,lw=.8),bbox=dict(boxstyle='round,pad=0.2',fc='white',ec='none'))
@@ -70,17 +72,18 @@ save(f,'Drange')
 
 
 from power.audit_power import check,SCENARIOS
-f,a=graph(2.4,242,2.15,0.05,10,'航程  /  km')
-a.set_ylim(180,243)
-a.axvspan(2.273,2.302,facecolor='#D6EFE9',alpha=.85)
-a.axvline(2.29,color=teal,lw=1,ls=':')
+f,a=graph(2.30,255,2.0,0.05,10,'航程  /  km')
+a.set_ylim(170,254)
+a.axvspan(2.061,2.197,facecolor='#D6EFE9',alpha=.85)
+a.axvline(2.15,color=teal,lw=1,ls=':')
 a.axhline(200,color=grey,lw=1,ls='--')
-a.text(2.398,201.4,'200 km',color=grey,ha='right',fontsize=10)
-v=np.linspace(2.15,2.4,501)
+a.text(2.298,201.4,'200 km',color=grey,ha='right',fontsize=10)
+v=np.linspace(2.0,2.30,601)
 for name,tag,col,ls in zip(SCENARIOS,'ABCDE',[navy,blue,teal,gold,'#855A8E'],['-','--','-','-',':']):
  a.plot(v,[check(x,name)[-1] for x in v],c=col,lw=2.2,ls=ls,label=tag)
 a.legend(loc='lower left',ncol=5,frameon=False,fontsize=10,handlelength=1.9,columnspacing=1,labelcolor=navy)
-a.annotate('2.29 kn',(2.29,201.5),(2.31,188),arrowprops=dict(arrowstyle='-',lw=.8,color=grey),color=teal)
+a.scatter(2.15,208.656,color=navy,s=26,zorder=5)
+a.annotate('2.15 kn   最低 208.66 km',(2.15,208.656),(2.105,187),arrowprops=dict(arrowstyle='-',lw=.8,color=grey),color=navy,ha='center',bbox=dict(boxstyle='round,pad=0.2',fc='white',ec='none'))
 save(f,'Dcross')
 from matplotlib.patches import Circle,FancyBboxPatch
 f,axs=plt.subplots(1,3,figsize=(11.7,4.4),gridspec_kw=dict(width_ratios=[1.14,1.46,1.2]))
@@ -110,7 +113,7 @@ for xx,yy,ww,hh,c in [(x0-72,-128,0,128,teal),(x0,-128,72,0,blue)]:
   a.add_patch(Circle((xx1,yy1),5,ec=c,fc=c))
 a.add_patch(Circle((x0+50,50),8,ec=gold,fc=gold))
 txt(a,x0+50,76,'电缆',gold,11.7)
-txt(a,x0-49,128,'水平轴 1915',teal,11.1)
-txt(a,x0+46,157,'垂向轴 1945',blue,11.1)
+txt(a,x0-49,128,'水平轴 1960',teal,11.1)
+txt(a,x0+46,157,'垂向轴 1990',blue,11.1)
 plt.subplots_adjust(wspace=.13,left=.025,right=.98,bottom=.03,top=.97)
 save(f,'Dholes')
