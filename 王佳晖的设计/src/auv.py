@@ -91,7 +91,7 @@ def window():
         mz+=dv*(240+h)*.5
     return vol,mz/vol
 
-def design(a=260,L=830,f=380,g=80,t=660,ds=-4,lead1=180,lead2=1820,foam=.425):
+def design(a=260,L=830,f=368,g=92,t=660,ds=5,lead1=180,lead2=1820,foam=.390):
     # a 艏长，L 压力舱直筒长，f、g 为前后切面与中体两端的距离
     b=f+L+g
     T=a+b+t
@@ -108,28 +108,28 @@ def design(a=260,L=830,f=380,g=80,t=660,ds=-4,lead1=180,lead2=1820,foam=.425):
     tr=c+L/2
     ztr=266*sin(radians(25))
     prop=T+197.95
-    rud=T-235
+    rud=T-215 # 两对舵翼形心平均距艉端210，支座平均距艉端235，体积比4:1
     B += [('换能器×2',1.472,tr,ztr),('推进器',2.4/RHO,prop,0),('舵翼与外支座',.60,rud,0)]
     V=sum(u for _,u,_,_ in B)
     M=RHO*V
     xb=sum(u*s for _,u,s,z in B)/V
     zb=sum(u*z for _,u,s,z in B)/V
-    # 8盘，盘厚74、组内距2、两组间净距8
-    centers=[c+ds+5+76*i+(6 if i>=4 else 0) for i in range(8)]
+    # 8盘，盘厚70、组内距2、两组间净距8
+    centers=[c+ds+35+72*i+(6 if i>=4 else 0) for i in range(8)]
     ctrl=sum(centers[:4])/4
-    power=sum(centers[4:])/4
-    mc=c+ds+790
-    nav=c+ds-120
-    wet=a+72
+    power=(centers[4]+20*sum(centers[4:]))/81
+    mc=centers[-1]+35+8+200
+    nav=c-124
+    wet=c-308
     va=pi*55**2*134e-6
     vd=pi*56**2*170e-6
     vw,zw=window()
     v=mid['V']
     G=[('耐压舱金属',mid['m'],x,0),('口缘与密封附件',7,x,0),
     ('控制电芯',cp*10*.0455,ctrl,5),('动力电芯',dp*81*.0455,power,5),
-    ('盘架与汇流排',14,(ctrl+power)/2,5),('主控',15,mc,32),('惯导',5,nav,10),
-    ('稳压器×2',3,540,0),('电池管理×2',2,540,0),
-    ('线束与保护',3,x,0),('干舱舵机×2',2,mc-105,-122),
+    ('盘架与汇流排',14,sum(centers)/8,5),('主控',15,mc,32),('惯导',5,nav,10),
+    ('稳压器×2',3,c-100,0),('电池管理×2',2,c-100,0),
+    ('线束与保护',3,x,0),('补偿舵机×2净增',2,T-370,32.5),
     ('声呐电子舱',2.6,wet,-120),('DVL',2.6,wet,155),
     ('等密度声窗',vw*1.025,wet,zw),('换能器×2',2.8,tr,ztr),
     ('推进器',7.5,prop,0),('舵翼与外支座',1.5,rud,0),
@@ -167,7 +167,7 @@ def trim(w,extra=0):
 
 @lru_cache(None)
 def tray(n):
-    assert n in (360,324)
+    assert n in (360,336,320)
     pitch=19.2 if n==360 else 19.5
     half=[]
     for j in range(-13,14):
@@ -181,7 +181,7 @@ def tray(n):
 
 def cells(w):
     for k,s in enumerate(w['centers'],1):
-        for i,(y,z) in enumerate(tray(360 if k<5 else 324),1):
+        for i,(y,z) in enumerate(tray(360 if k<5 else 336 if k==5 else 320),1):
             yield '控制' if k<5 else '动力',k,i,-s,y,z+5
 
 def radius(s,w=FINAL):
@@ -193,8 +193,18 @@ def boxes(w=FINAL):
     m=w['mc']
     out=[('惯导',w['nav'],0,10,150,145,147),('主控',m,0,32,400,200,200)]
     for e in [-1,1]:
-        out.extend([('稳压器',540,e*104,0,86,50,160),('电池管理',540,0,e*114,90,140,36),('舵机',m-105,e*72,-122,110,64,64)])
+        out.extend([('稳压器',w['c']-100,e*104,0,86,50,160),('电池管理',w['c']-100,0,e*114,90,140,36)])
     return out
+
+def frontal(v,w=FINAL,K=1.35):
+    """附加假设为等弗劳德数下迎流面积剩余阻力系数相同，仍按各自湿面积计算摩擦。"""
+    rd=drag(v,w,K)[-1]*K
+    target=rd/(.95*9.80665)+.38
+    series=[interp(v,[2,3,4],t) for t in zip(*thrust)]
+    if target>series[-1]:return rd,target,None,None
+    watts=1.1*interp(max(target,series[0]),series,pows)
+    hours=min(10549.44*.85*.98/watts,11721.6*.85*.93/153)
+    return rd,target,watts,hours*1.852*v
 
 def stress(v,w=FINAL):
     return energy(v,1.45,.8,w=w,load=158)[4]
@@ -238,7 +248,7 @@ def verify(w=FINAL,verbose=True):
     assert abs(w['M']-sum(z[1] for z in w['G']))<1e-7
     assert abs(w['xb']-w['xg'])<1e-7 and w['bg']>0
     say('排水体积(L)、空气质量(kg)、Xg、Zg、Xb、Zb、BG(mm)',w['V'],w['M'],-w['xg'],w['zg'],-w['xb'],w['zb'],w['bg'])
-    for n in [360,324]:
+    for n in [360,336,320]:
         pts=tray(n)
         assert len(pts)==n
         assert abs(sum(y for y,z in pts))+abs(sum(z for y,z in pts))<1e-8
@@ -249,14 +259,14 @@ def verify(w=FINAL,verbose=True):
         say(n,'只/盘。单芯间隙、中心空余半径、外缘余量(mm)',sep,bore,rim)
     assert len(list(cells(w)))==2736
     cs=w['centers']
-    assert all(q-p>=76 for p,q in zip(cs,cs[1:]))
-    assert 204+5<=w['mid']['rf'] and cs[0]-37>=w['c']-20-20
-    assert hypot(max(0,w['c']-cs[0]+37),209)<238
+    assert [q-p for p,q in zip(cs,cs[1:])]==[72,72,72,78,72,72,72]
+    assert 204+5<=w['mid']['rf'] and cs[0]-35==w['c']+5
+    assert w['mc']-200-cs[-1]-35==8 and w['mc']+200-w['L']-w['c']==163
     for name,s,y,z,l,d,h in boxes(w):
         r=hypot(abs(y)+d/2,abs(z)+h/2)
         dx=max(0,abs(s-w['x'])+l/2-w['L']/2)
         assert r<214 and hypot(dx,r)<238
-        assert s+l/2<cs[0]-37 or s-l/2>cs[-1]+37
+        assert s+l/2<cs[0]-35 or s-l/2>cs[-1]+35
         say(name,s,'半球内余量及通环余量(mm)',238-hypot(dx,r),214-r)
     for u,v in combinations(boxes(w),2):
         assert max(abs(u[j]-v[j])-(u[j+3]+v[j+3])/2 for j in range(1,4))>0
@@ -272,7 +282,7 @@ def verify(w=FINAL,verbose=True):
         k=(radii[j]-radii[j+1])*250/130/h
         for x in (left,right,min(right,max(left,j0+250*k/hypot(k,1)))):
             assert radius(x,w)+1e-6>=sqrt(max(0,250**2-(x-j0)**2))
-    assert radius(w['rud']-50,w)<184
+    assert radius(w['T']-275,w)<184
     for extra in [0,8]:
         f,a=trim(w,extra)
         assert min(f,a)>0
@@ -298,7 +308,7 @@ def verify(w=FINAL,verbose=True):
     say('速度kn,阻力N,输入功率W,动力时长h,控制时长h,航程km')
     for v in [2,2.1,CRUISE,peak(w)[1],2.2,2.25,2.4,2.5,2.75,3,3.5,4]:say(v,*energy(v,w=w))
     say('中体后平段(mm)、质量(kg)、舱心增重余量(kg)')
-    for g in range(55,91,5):
+    for g in range(67,103,5):
         r=design(g=g);say(g,r['M'],r['reserve'])
     say('课程模型数值与几何断言全部通过。')
 
