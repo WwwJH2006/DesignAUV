@@ -1,0 +1,7 @@
+{'kind': 'hull', 'transition': 40.0, 't': 21.0, 'th': 12.5, 'dx': 1.0, 'nr': 8, 'nodes': 10541, 'elements': 18736, 'peak_vm': 189.39203764067486, 'peak_r': 217.91452034954918, 'peak_s': 736.6666666666666, 'max_disp': 0.5295322415015433, 'net_axial_load': 0.0, 'cylinder_mid_max': 144.82340306353328, 'head_max': 189.39203764067486, 'joint_max': 136.3127388874865}
+{'kind': 'hull', 'transition': 40.0, 't': 21.0, 'th': 12.5, 'dx': 0.5, 'nr': 10, 'nodes': 25511, 'elements': 46380, 'peak_vm': 191.37978822695936, 'peak_r': 217.78460475480674, 'peak_s': 736.8333333333334, 'max_disp': 0.5252286993221316, 'net_axial_load': 4.656612873077393e-10, 'cylinder_mid_max': 145.0045933048814, 'head_max': 191.37978822695936, 'joint_max': 140.5112363025775}
+/workspace/scratch/e2ccefdf136e/inspect/round_modules_fem.py:41: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  f=ns['profiles'];V=quad(lambda s:math.pi*(f(s,'hull')[1]**2-f(s,'hull')[0]**2),-235.,690+235.,limit=250,epsabs=.01)[0]
+nominal continuous solid mass 91.64979175401874
