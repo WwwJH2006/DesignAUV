@@ -1,0 +1,286 @@
+{
+  "safety_accessory_limits": {
+    "scope": "控制侧附加载荷限值及第9工况单点净增量，非实测值，不能叠加使用",
+    "ctrl_base_W": 140.0,
+    "ctrl_usable_Wh": 7215.817,
+    "control_only": [
+      {
+        "speed_kn": 2.13,
+        "max_total_W": 142.3233,
+        "extra_W": 2.3233,
+        "example_increment_W": 3.0,
+        "example_range_cap_km": 199.05
+      },
+      {
+        "speed_kn": 2.1,
+        "max_total_W": 140.3188,
+        "extra_W": 0.3188,
+        "example_increment_W": 1.0,
+        "example_range_cap_km": 199.03
+      }
+    ],
+    "trim_case_9": [
+      {
+        "release_kg": 1.5,
+        "forward_kg": 0.869596,
+        "aft_kg": 0.630404,
+        "forward_remaining_kg": 0.323045,
+        "aft_remaining_kg": 0.567463,
+        "rack_station_mm": 970.0,
+        "single_point_margin_kg": 0.426146,
+        "net_buoyancy_gain_kgf": 1.36442
+      },
+      {
+        "release_kg": 2.0,
+        "forward_kg": 1.159461,
+        "aft_kg": 0.840539,
+        "forward_remaining_kg": 0.03318,
+        "aft_remaining_kg": 0.357328,
+        "rack_station_mm": 970.0,
+        "single_point_margin_kg": 0.04377,
+        "net_buoyancy_gain_kgf": 1.81922
+      }
+    ]
+  },
+  "dimensions": {
+    "L_base_mm": 2455.0,
+    "CUT_mm": 2375.0,
+    "L_tot_mm": 2560.9,
+    "F_mm": 780.0,
+    "L_cyl_mm": 800.0,
+    "A_mm": 1580.0,
+    "M_neutral_kg": 388.01,
+    "M_dry_in_air_kg": 325.268,
+    "water_fill_mass_kg": 62.742,
+    "frp_shell_detail": {
+      "rho_kg_L": 1.85,
+      "nose_vol_L": 1.6687,
+      "nose_dry_kg": 3.087,
+      "nose_s_mm": 216.08,
+      "fwd_mid_vol_L": 1.6074,
+      "fwd_mid_dry_kg": 2.974,
+      "fwd_mid_s_mm": 581.6,
+      "bow_vol_L": 3.2762,
+      "bow_dry_kg": 6.061,
+      "bow_s_mm": 395.42,
+      "bow_z_mm": -2.574,
+      "aft_flange_vol_L": 0.0678,
+      "aft_flange_dry_kg": 0.125,
+      "aft_flange_s_mm": 1594.42,
+      "tail_vol_L": 2.6826,
+      "tail_dry_kg": 4.963,
+      "tail_s_mm": 1930.93,
+      "stern_vol_L": 2.7504,
+      "stern_dry_kg": 5.088,
+      "stern_s_mm": 1922.64,
+      "total_vol_L": 6.0266,
+      "total_dry_kg": 11.149,
+      "total_net_sub_kg": 4.972
+    },
+    "wet_mech_vol_L": 0.22,
+    "max_width_with_transducers_mm": 530.6,
+    "tail_geometry_unified_basis": "方案B(全流程统一附件2 11点表, 与排水388.01kg 100%同源)",
+    "mother_app2_wetted_area_m2": 1.782324,
+    "mother_cad_ref_wetted_area_m2": 1.791993,
+    "cad_vs_app2_diff_pct": 0.54,
+    "v4_actual_cut_bare_wetted_area_m2": 3.355666,
+    "v4_actual_appendage_area_m2": 0.1909,
+    "v4_actual_appendage_factor": 1.0569,
+    "delta_L_vs_V3_mm": -85.0,
+    "delta_M_vs_V3_kg": -17.11,
+    "delta_M_vs_T250V95_kg": -39.25
+  },
+  "battery_and_electrical": {
+    "cells_per_disc": 342,
+    "total_cells": 2736,
+    "eta_ctrl_sys": 0.9,
+    "eta_prop_sys": 0.95,
+    "control_pack": "12S114P (44.4 V 标称, 附件4曲线终点36.0 V, 满充假设50.4 V, 过流保守试算取33.6 V, 11.136 kWh, DC-DC 90% 效率) + DC1/DC2独立分线 + 独立DC12模块(60×40×22)",
+    "v_ctrl_full_V": 50.4,
+    "v_ctrl_nom_V": 44.4,
+    "v_ctrl_disch_end_3v_V": 36.0,
+    "v_ctrl_current_test_V": 33.6,
+    "traction_pack": "76S18P (281.2 V 标称, 满充319.2 V / 80%DoD 275.1 V, 100%落入昊野300 V±15%[255–345 V]建议窗; 255 V对应3.355 V/节≈0.2C 96.8%电量; 3.0 V/节曲线底压228.0 V)",
+    "v_prop_full_V": 319.2,
+    "v_prop_nom_V": 281.2,
+    "v_prop_80dod_V": 275.12,
+    "v_prop_min_haoye_V": 255.0,
+    "v_prop_min_3v_V": 228.0,
+    "i_ctrl_steady_A": 4.63,
+    "i_ctrl_peak_lim_A": 7.64,
+    "i_24v_split_feeder_A": 4.81,
+    "i_prop_4kn_A": 3.02,
+    "i_prop_1800W_255v_A": 7.43,
+    "i_prop_2160W_255v_A": 8.92,
+    "i_prop_1800W_228v_A": 8.31,
+    "i_prop_2160W_228v_A": 9.97
+  },
+  "rudder_and_magnetic_drive": {
+    "all_rudder_geom_and_model_checks_pass": true,
+    "s_boss_face_mm": 1795.0,
+    "bolt_head_to_rotor_ax_mm": 2.0,
+    "mag_direct_overlap_mm": 36.0,
+    "can_endcap_nom_net_mm": [
+      4.0,
+      3.8
+    ],
+    "can_endcap_fem_calc_MPa": 289.3,
+    "can_endcap_fem_mesh_prog_MPa": [
+      289.3,
+      297.2,
+      299.1
+    ],
+    "can_endcap_w_calc_mm": 0.0451,
+    "min_sph_3d_clr_mm": 13.32,
+    "seal_wall_groove_to_hole_mm": 1.4,
+    "seal_bolt_sf": 6.95,
+    "yoke_3mm_1010_By_T": 0.96,
+    "T_pull_60C_Nm": 4.07,
+    "constant_gear_ratio": 4.0,
+    "rpm_req_30dps": 20.0,
+    "rpm_4kn_peak_loaded": 30.4,
+    "v95_sync_shaft_bore_clr_mm": 7.0,
+    "v95_sync_boss_bore_clr_mm": 5.0,
+    "v95_sector_z_bore_clr_mm": 10.0,
+    "v95_min_gear_sweep_fairing_clr_mm": 10.97,
+    "table11_weighted_stations_mm": [
+      1581.79,
+      1825.82,
+      2138.75
+    ]
+  },
+  "assignment_appendix5_audit": {
+    "pure_app5_4kn_bare_W": 589.8,
+    "bare_5kn_ok_no_extrapolation": true,
+    "max_speed_with_actual_app_and_15pct_kn": 4.902,
+    "pure_app5_range_200kn_km": 253.82,
+    "pure_app5_range_213kn_km": 270.32,
+    "pure_app5_range_240kn_km": 303.58,
+    "app5_split_eff_range_200kn_km": 228.44,
+    "app5_split_eff_range_213kn_km": 243.29,
+    "pure_app5_peak_kn_km": [
+      2.3973,
+      304.24
+    ],
+    "range_210kn_flat080_plus10pct_rematch_km": 200.46,
+    "range_207kn_flat080_plus10pct_rematch_km": 197.59,
+    "range_213kn_flat080_plus10pct_rematch_km": 195.15,
+    "all_preliminary_model_checks_pass": true,
+    "checks_breakdown": {
+      "trim_9cases": true,
+      "ccs_10items_ge_1p15": true,
+      "speed_4kn_and_5kn_bare": true,
+      "range_app5_and_213_and_210plus10": true,
+      "current_under_10A_incl_1p2x_2160W": true,
+      "midbody_and_11boxes_sep": true,
+      "mag_bolt_head_and_36mm_overlap": true,
+      "gear_3d_sweep_and_wet_bore": true
+    },
+    "pending_vendor_or_test_items": [
+      "TZ1050S驱动器76S18P(275–319 V)全工况欠压保护点及0–5℃低温放电倍率特性厂家书面确认",
+      "1000 m耐压舱V4六肋STEP重建、六处穿舱开孔三维孔缘直接应力/非线性屈曲与CCS 2025 ≥1.25P(13.193 MPa)水压试验(含水密插件)",
+      "隔离套4 mm封底圆角局部应力进一步细化、3.0 mm 1010钢背铁三维永磁FEM、台架脱扣扭矩标定与XH540连续带载温升试验",
+      "外置侧扫换能器导流罩压差阻力水池校验与3 kn以下低速推进效率实测(确认2.13 kn航程余量)",
+      "若抛载释放机构或DVL透声窗引入净增质量,需按第9工况艉s1714余+1.19 kg / 艏s220余+0.83 kg闭环复核",
+      "单桨反扭矩动态横倾(4kn约4.7–6.3°/满载9.4–12.6°)、垂直面定深纵倾操纵与0–1000m温盐压净浮力漂移核算(必要时设反扭导流鳍或改双轴差动水平舵)",
+      "密闭耐压舱满载80–100W温升仿真与弹性导热桥设计，并核实TZ1050S驱动内置集成化以优化/取消前球DRV走线与EMC屏蔽",
+      "后盖36×M6钛螺栓镀银防咬合及R248(+0.40mm)/M3(+0.25mm)极窄法兰公差管控，艉部湿舱齿轮防泥沙透水护罩与湿侧舵角磁编码闭环反馈"
+    ]
+  },
+  "ccs_all_10_green": {
+    "N_rib": 6,
+    "B_rib_mm": 12.5,
+    "T_shell_mm": 7.5,
+    "S_head_mm": 6.5,
+    "P_MPa": 10.5544,
+    "Pj_MPa": 15.8316,
+    "global_limit_1p2Pj_MPa": 18.9979,
+    "P_test_1p25P_MPa": 13.193,
+    "global_buckling_ratio": 1.2002,
+    "hemisphere_buckling_ratio": 1.3118,
+    "bay_buckling_ratio_raw": 1.150867,
+    "min_all_10_ratio_raw": 1.150867,
+    "dm_tol_01_kg": 0.8466,
+    "tc4_assembly_kg": 83.4439,
+    "tc4_cg_s_mm": 1209.872,
+    "tc4_plus_openings_kg": 85.5683
+  },
+  "fem_contact": {
+    "elements_025": 124280,
+    "P_025_MPa": 445.66,
+    "PJ_025_MPa": 667.83,
+    "elements_020": 195779,
+    "P_020_MPa": 453.7,
+    "PJ_020_MPa": 679.86,
+    "low_preload_seam_025_mm": 0.04191,
+    "backup_ring_1p88_clearance_um": 56.9
+  },
+  "delivery_baseline": {
+    "foam_L": 83.98,
+    "lead_fwd_kg": 3.167,
+    "lead_aft_kg": 6.501,
+    "lead_total_kg": 9.668,
+    "BG_mm": 13.33,
+    "bg_range_9cases_mm": [
+      9.97,
+      15.85
+    ],
+    "bow220_cap_kg": 2.212,
+    "aft1714_cap_kg": 6.44,
+    "min_lead_fairing_clr_mm": 6.0
+  },
+  "triple_stack_checks": {
+    "triple_ok": true,
+    "triple_lead_fwd_kg": 2.33,
+    "triple_lead_aft_kg": 2.01,
+    "triple_BG_mm": 11.04,
+    "triple_aft1714_cap_kg": 2.0,
+    "triple_gap1_ok": true,
+    "triple_gap1_lead_fwd_kg": 1.19,
+    "triple_gap1_lead_aft_kg": 1.2,
+    "triple_gap1_BG_mm": 9.97,
+    "triple_gap1_bow220_cap_kg": 0.83,
+    "triple_gap1_aft1714_cap_kg": 1.19
+  },
+  "mission_and_maneuver": {
+    "watts_4kn": 732.1,
+    "rpm_4kn": 1424.6,
+    "i_prop_4kn_A": 3.02,
+    "range_213_base_km": 225.91,
+    "range_213_lin_5W_km": 203.32,
+    "range_213_flat080_5W_km": 203.32,
+    "range_210_flat080_plus10_5W_km": 200.46,
+    "range_213_flat080_plus10_5W_km": 195.15,
+    "band_linear_in_2_3kn": [
+      2.095,
+      2.292
+    ],
+    "band_flat080_in_2_3kn": [
+      2.095,
+      2.21
+    ],
+    "Iz_kgm2": 101.82,
+    "J_add_kgm2": 115.5,
+    "mu_crit": 0.2153,
+    "trials": [
+      {
+        "u_kn": 2.13,
+        "deg": 15,
+        "R": 85.02,
+        "Dt": 169.8,
+        "advance": 83.5,
+        "transfer": 80.3,
+        "t360": 481.4
+      },
+      {
+        "u_kn": 2.13,
+        "deg": 25,
+        "R": 47.25,
+        "Dt": 94.1,
+        "advance": 46.8,
+        "transfer": 43.1,
+        "t360": 266.1
+      }
+    ]
+  }
+}
