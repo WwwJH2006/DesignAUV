@@ -1,0 +1,155 @@
+{
+  "dimensions": {
+    "L_base_mm": 2380.0,
+    "CUT_mm": 2300.0,
+    "L_tot_mm": 2485.9,
+    "F_mm": 460.0,
+    "L_cyl_mm": 700.0,
+    "A_mm": 1160.0,
+    "aft_hemi_end_mm": 1410.0,
+    "mid_end_mm": 1533.85,
+    "tail_full_mm": 846.15,
+    "tail_cut_mm": 766.15,
+    "bow_hemi_nose_min_clr_mm": 6.39,
+    "M_disp_kg": 374.68,
+    "M_dry_in_air_kg": 266.81,
+    "M_water_flood_kg": 107.87,
+    "V_water_flood_L": 105.24,
+    "v_trans_L": 1.472,
+    "v_prop_in_L": 1.18,
+    "v_prop_ext_L": 1.72,
+    "s_thruster_cg_mm": 2274.5,
+    "dvl_z_mm": 158.0,
+    "dvl_outer_r_mm": 249.37
+  },
+  "pressure_hull": {
+    "N_rib": 6,
+    "B_rib_mm": 8.5,
+    "T_shell_mm": 7.5,
+    "S_head_mm": 6.5,
+    "m_tc4_kg": 74.1,
+    "m_tc4_plus_4openings_kg": 75.02,
+    "min_ccs_ratio": 1.1632,
+    "bay_ratio": 1.163,
+    "glob_ratio": 1.222,
+    "head_ratio": 1.312
+  },
+  "rudder_and_roll_suppression": {
+    "architecture": "方案一: 平行中体3台1000m充油湿式舵机 + 去流段双瓣浮材30mm通槽泡水连杆 + 十字尾舵",
+    "rudder_chord_mm": 105.0,
+    "rudder_axis_025c_s_mm": 2061.25,
+    "rudder_h_tip_mm": 227.1,
+    "rudder_v_tip_mm": 242.1,
+    "rudder_exposed_area_mm2": 36746.6,
+    "servo_s_mm": 1496.0,
+    "servo_power_W": 12.0,
+    "pressure_vessels_in_tail": 0,
+    "roll_3kn": {
+      "u_kn": 3.0,
+      "q_prop_Nm": 2.247,
+      "k_phi_Nm_rad": 42.04,
+      "phi_passive_deg": 3.06,
+      "ar_eff": 1.524,
+      "cl_alpha": 2.717,
+      "r_cp_m": 0.1871,
+      "delta_zero_roll_deg": 12.35,
+      "f_lift_each_N": 6.0,
+      "t_hinge_each_Nm": 0.0315,
+      "dr_induced_N": 1.729
+    },
+    "roll_4kn": {
+      "u_kn": 4.0,
+      "q_prop_Nm": 3.928,
+      "k_phi_Nm_rad": 42.04,
+      "phi_passive_deg": 5.35,
+      "ar_eff": 1.524,
+      "cl_alpha": 2.717,
+      "r_cp_m": 0.1871,
+      "delta_zero_roll_deg": 12.15,
+      "f_lift_each_N": 10.5,
+      "t_hinge_each_Nm": 0.0551,
+      "dr_induced_N": 2.972
+    }
+  },
+  "interference_checks": {
+    "block3_end_mm": 1370.0,
+    "vent_s_hole_mm": 1389.94,
+    "block3_to_vent_axial_gap_mm": 19.94,
+    "block4_5_center_slot_width_mm": 30.0,
+    "rudder_rod_lateral_clr_mm": 12.0,
+    "horiz_rod_025c_end_clr_mm": 17.6,
+    "bow_lead_min_hull_clr_mm": 14.84,
+    "bow_lead_min_hemi_clr_mm": 10.21,
+    "aft_lead_min_hull_clr_mm": 11.3,
+    "dvl_radial_clr_mm": 0.63,
+    "min_dry_box_pair_mm": 6.0
+  },
+  "battery_and_electrical": {
+    "eta_total": 0.81,
+    "total_cells": 2312,
+    "ctrl_cfg": "12S66P (792节: 3x264, 20.0mm距)",
+    "ctrl_v_full_range_V": [
+      36.0,
+      50.4
+    ],
+    "ctrl_v_90dod_range_V": [
+      42.6,
+      50.4
+    ],
+    "prop_cfg": "80S19P (1520节: 5x304, 20.5mm距)",
+    "prop_v_full_range_V": [
+      240.0,
+      336.0
+    ],
+    "prop_v_90dod_range_V": [
+      284.0,
+      336.0
+    ],
+    "prop_bms_cutoff_V": 255.0,
+    "e_ctrl_nom_Wh": 6446.88,
+    "e_ctrl_use_Wh": 5221.97,
+    "e_prop_nom_Wh": 12372.8,
+    "e_prop_use_Wh": 10021.97,
+    "p_ctrl_tot_W": 142.0,
+    "p_prop_3kn_base_W": 264.31,
+    "p_prop_3kn_coupled_W": 271.81,
+    "range_ctrl_3kn_km": 204.32,
+    "range_prop_3kn_coupled_km": 204.85,
+    "range_prop_3kn_base_km": 210.67,
+    "range_auv_3kn_km": 204.32,
+    "i_1800W_255V_A": 7.06,
+    "i_1800W_255V_esc95_A": 7.43,
+    "i_2160W_255V_A": 8.47,
+    "i_2160W_255V_esc95_A": 8.92
+  },
+  "propulsion": {
+    "R3_N": 63.37,
+    "P3_W": 271.81,
+    "rpm3": 1016.5,
+    "R4_N": 110.87,
+    "P4_W": 639.83,
+    "rpm4": 1368.7,
+    "u_max_noext_kn": 4.957,
+    "R_noext_N": 168.38,
+    "P_noext_W": 1208.01,
+    "rpm_noext": 1698.3
+  },
+  "trim_and_layout": {
+    "foam_type": "LD 1000 (390 kg/m³, 1000 MSW)",
+    "foam_L": 51.35,
+    "foam_kg": 20.03,
+    "lead_fwd_kg": 0.86,
+    "lead_aft_L_kg": 4.213,
+    "lead_aft_R_kg": 3.741,
+    "lead_tot_kg": 8.81,
+    "X_CG_mm": -1071.73,
+    "Y_G_mm": 0.0,
+    "BG_mm": 11.44,
+    "thermal_dT_C": {
+      "dT_main_40W": 2.23,
+      "dT_drv_3kn": 5.36,
+      "dT_drv_4kn": 12.59,
+      "dT_dc_8W": 2.73
+    }
+  }
+}
