@@ -1,0 +1,1 @@
+在计算目录运行 python recalculate.py；所有CSV为UTF-8 BOM、逗号分隔，可用Excel打开，保留未舍入数据。design.json为选定方案输入，tail_input.csv源自附件2工作表F10:G20（mm转m）。recalculate.py重新积分、逐节电芯间距核验、计算重浮心、耐压初筛、阻力、航程及敏感性；输出audit_summary.json等。运行python plot_disks.py可重建九盘截面图。名义计算无法证明实艇满足标准；材料、支撑、应急电源、型录低速外推等详见报告第15—20章。

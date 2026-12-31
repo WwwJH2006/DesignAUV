@@ -1,0 +1,1 @@
+历史筛选文件用于追溯候选方案、输入及报告生成，不是当前所有候选均经过独立工程验证的证明。运行历史圆盘筛选需要把05目录的原始RAR解压到本目录unpacked/并保持内部层级，设置PYTHONPATH=inspect，然后在本目录运行python inspect/round_modules_fast.py与python inspect/round_modules_trim_fast.py。完整复算当前选定方案请优先使用02目录recalculate.py；报告生成脚本保留原工作目录结构供追溯，不是独立安装程序。
